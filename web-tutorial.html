@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Learn HTML, CSS, and JavaScript - Interactive Tutorial</title>
+<style>
+  :root {
+    --bg: #f8f6f1;
+    --surface: #ffffff;
+    --ink: #1a1a2e;
+    --ink-soft: #4a4a68;
+    --muted: #8a8aa0;
+    --line: #e4dfda;
+    --accent-html: #e44d26;
+    --accent-css: #264de4;
+    --accent-js: #f0db4f;
+    --accent-js-ink: #323330;
+    --accent: #5b5fef;
+    --accent-soft: #eef0ff;
+    --accent-ink: #3034d1;
+    --good: #1c9b6b;
+    --good-soft: #e3f7ee;
+    --bad: #c8364c;
+    --bad-soft: #fde7eb;
+    --warn: #b87a00;
+    --code-bg: #1d1f2b;
+    --code-ink: #e6e8f2;
+    --code-tag: #ff9ec7;
+    --code-attr: #ffd479;
+    --code-str: #a3e6a3;
+    --code-key: #79b8ff;
+    --code-fn: #ddbcff;
+    --code-comment: #7a7e96;
+    --shadow-sm: 0 1px 3px rgba(20,20,50,0.06);
+    --shadow-md: 0 4px 14px rgba(20,20,50,0.08);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .layout { display: grid; grid-template-columns: 270px 1fr; min-height: 100vh; }
+
+  /* Sidebar */
+  aside.sidebar {
+    background: #16162a;
+    color: #c8cae0;
+    padding: 24px 16px;
+    position: sticky; top: 0; height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid #0e0e1c;
+    scrollbar-width: thin;
+    scrollbar-color: #2e2e4a #16162a;
+  }
+  aside.sidebar::-webkit-scrollbar { width: 6px; }
+  aside.sidebar::-webkit-scrollbar-track { background: transparent; }
+  aside.sidebar::-webkit-scrollbar-thumb { background: #2e2e4a; border-radius: 3px; }
+  .brand { font-weight: 800; font-size: 18px; color: #fff; margin-bottom: 2px; }
+  .brand-sub { font-size: 11px; color: #6e7196; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 18px; }
+  .progress-wrap { background: #2a2a44; border-radius: 99px; height: 7px; overflow: hidden; margin-bottom: 5px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent-html), var(--accent-css), #f0db4f); width: 0%; transition: width 0.35s; }
+  .progress-label { font-size: 11px; color: #6e7196; margin-bottom: 20px; }
+
+  .nav-group-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em;
+    padding: 14px 10px 6px; color: #6e7196;
+  }
+  .nav-group-label .dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+  aside.sidebar nav ol { list-style: none; padding: 0; margin: 0; counter-reset: lesson; }
+  aside.sidebar nav li { counter-increment: lesson; }
+  aside.sidebar nav a {
+    display: block; color: #c8cae0; text-decoration: none;
+    padding: 7px 10px 7px 34px; border-radius: 6px; font-size: 13.5px; position: relative;
+    transition: background 0.12s;
+  }
+  aside.sidebar nav a::before {
+    content: counter(lesson); position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    width: 16px; height: 16px; border-radius: 50%; background: #2a2a44; color: #6e7196;
+    font-size: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700;
+  }
+  aside.sidebar nav a:hover { background: #222244; color: #fff; }
+  aside.sidebar nav a.active { background: #2c2c55; color: #fff; }
+  aside.sidebar nav a.done::before { content: "OK"; background: var(--good); color: #fff; font-size: 8px; }
+
+  .sidebar-footer {
+    margin-top: 24px; padding-top: 16px; border-top: 1px solid #222244;
+    font-size: 11px; color: #555578;
+  }
+  .sidebar-footer button {
+    background: transparent; border: 1px solid #2a2a44; color: #c8cae0;
+    padding: 5px 9px; border-radius: 5px; cursor: pointer; font-size: 11px; margin-top: 6px;
+  }
+  .sidebar-footer button:hover { background: #222244; }
+
+  /* Main */
+  main { padding: 48px 56px 140px; max-width: 880px; }
+  .lesson { margin-bottom: 88px; scroll-margin-top: 20px; }
+  .lesson .eyebrow {
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; margin-bottom: 6px;
+  }
+  .eyebrow.html { color: var(--accent-html); }
+  .eyebrow.css { color: var(--accent-css); }
+  .eyebrow.js { color: #b8960a; }
+  .lesson h1 { font-size: 34px; line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+  .lesson h2 { font-size: 21px; margin: 32px 0 10px; letter-spacing: -0.01em; }
+  .lesson h3 { font-size: 16px; margin: 20px 0 6px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+  .lesson p { color: var(--ink-soft); }
+  .lesson p strong { color: var(--ink); }
+  .lesson ul li, .lesson ol li { color: var(--ink-soft); margin-bottom: 5px; }
+  code.i {
+    background: var(--accent-soft); color: var(--accent-ink);
+    padding: 1px 6px; border-radius: 4px;
+    font-family: "SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    font-size: 0.88em; font-weight: 600;
+  }
+
+  .callout {
+    background: var(--accent-soft); border-left: 3px solid var(--accent);
+    padding: 12px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin: 16px 0; color: var(--ink-soft); font-size: 14.5px;
+  }
+  .callout strong { color: var(--accent-ink); }
+  .callout.warn { background: #fff5e0; border-left-color: var(--warn); }
+  .callout.warn strong { color: var(--warn); }
+
+  pre.snippet {
+    background: var(--code-bg); color: var(--code-ink);
+    padding: 14px 16px; border-radius: var(--radius-sm); overflow-x: auto;
+    font-family: "SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    font-size: 13.5px; line-height: 1.55; margin: 12px 0;
+  }
+  pre.snippet .t { color: var(--code-tag); }
+  pre.snippet .a { color: var(--code-attr); }
+  pre.snippet .s { color: var(--code-str); }
+  pre.snippet .k { color: var(--code-key); }
+  pre.snippet .f { color: var(--code-fn); }
+  pre.snippet .c { color: var(--code-comment); font-style: italic; }
+  pre.snippet .n { color: #f9ae58; }
+
+  /* Editor */
+  .editor {
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); box-shadow: var(--shadow-sm); margin: 18px 0; overflow: hidden;
+  }
+  .editor-head {
+    background: #f0ece4; padding: 8px 12px; border-bottom: 1px solid var(--line);
+    font-size: 12px; font-weight: 600; color: var(--ink-soft);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .editor-head .tabs { display: flex; gap: 0; }
+  .editor-tab {
+    padding: 5px 12px; font-size: 12px; font-family: "SF Mono",monospace;
+    background: transparent; border: none; color: var(--muted); cursor: pointer;
+    border-bottom: 2px solid transparent; font-weight: 600;
+  }
+  .editor-tab.active { color: var(--ink); border-bottom-color: var(--accent); }
+  .editor-tab:hover { color: var(--ink-soft); }
+  .dots { display: flex; gap: 5px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot:nth-child(1) { background: #e88a8a; }
+  .dot:nth-child(2) { background: #ecc26a; }
+  .dot:nth-child(3) { background: #8ec98e; }
+  .editor-body {
+    display: grid; grid-template-columns: 1fr 1fr; min-height: 240px;
+  }
+  .editor-body textarea {
+    border: none; outline: none; padding: 12px 14px;
+    background: var(--code-bg); color: var(--code-ink);
+    font-family: "SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    font-size: 13px; line-height: 1.55; resize: none; min-height: 240px;
+    border-right: 1px solid #0d0e16; tab-size: 2; white-space: pre; overflow-wrap: normal;
+  }
+  .editor-body iframe {
+    border: none; background: white; width: 100%; height: 100%; min-height: 240px;
+  }
+  .editor-foot {
+    padding: 8px 12px; background: #f6f2ea; border-top: 1px solid var(--line);
+    display: flex; gap: 6px; justify-content: flex-end;
+  }
+  .btn {
+    background: var(--accent); color: white; border: none;
+    padding: 7px 13px; border-radius: 7px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: transform 0.08s, background 0.15s;
+  }
+  .btn:hover { background: var(--accent-ink); }
+  .btn:active { transform: translateY(1px); }
+  .btn.sec { background: transparent; color: var(--ink-soft); border: 1px solid var(--line); }
+  .btn.sec:hover { background: #ece7df; color: var(--ink); }
+
+  /* Console output panel */
+  .console-panel {
+    background: #111120; color: #b0b4d0; padding: 10px 14px;
+    font-family: "SF Mono",monospace; font-size: 12px; line-height: 1.5;
+    max-height: 120px; overflow-y: auto; border-top: 1px solid #0d0e16;
+    white-space: pre-wrap;
+  }
+  .console-panel .log { color: #b0f0b0; }
+  .console-panel .err { color: #f0b0b0; }
+  .console-panel .info { color: #b0d0f0; }
+
+  /* Quiz */
+  .quiz {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; margin: 18px 0; box-shadow: var(--shadow-sm);
+  }
+  .quiz .q-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 5px; }
+  .quiz .question { font-weight: 600; color: var(--ink); margin: 0 0 12px; font-size: 16px; }
+  .quiz .options { display: flex; flex-direction: column; gap: 7px; }
+  .quiz .option {
+    text-align: left; background: #f6f2ea; border: 1.5px solid var(--line);
+    color: var(--ink); padding: 10px 12px; border-radius: 8px; font-size: 14.5px;
+    cursor: pointer; transition: all 0.12s; font-family: inherit;
+  }
+  .quiz .option:hover { border-color: #c0b8a8; background: #ede8de; }
+  .quiz .option.correct { background: var(--good-soft); border-color: var(--good); color: #0d6e4c; font-weight: 600; }
+  .quiz .option.incorrect { background: var(--bad-soft); border-color: var(--bad); color: #8a1f31; }
+  .quiz .option.disabled { cursor: not-allowed; opacity: 0.65; }
+  .quiz .feedback { margin-top: 10px; padding: 8px 10px; border-radius: 6px; font-size: 13.5px; display: none; }
+  .quiz .feedback.show { display: block; }
+  .quiz .feedback.good { background: var(--good-soft); color: #0d6e4c; }
+  .quiz .feedback.bad { background: var(--bad-soft); color: #8a1f31; }
+
+  /* Challenge */
+  .challenge {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow-sm); margin: 18px 0; overflow: hidden;
+  }
+  .challenge-head { padding: 14px 18px; color: white; }
+  .challenge-head.html-ch { background: linear-gradient(135deg, #e44d26, #f16529); }
+  .challenge-head.css-ch { background: linear-gradient(135deg, #264de4, #2965f1); }
+  .challenge-head.js-ch { background: linear-gradient(135deg, #b8960a, #d4aa0f); color: #323330; }
+  .challenge-head.final-ch { background: linear-gradient(135deg, #e44d26, #264de4, #d4aa0f); }
+  .challenge-head .pill {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    padding: 2px 9px; border-radius: 99px; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .challenge-head h4 { margin: 0 0 3px; font-size: 17px; font-weight: 700; }
+  .challenge-head p { margin: 0; opacity: 0.88; font-size: 14px; }
+  .challenge .editor-body { min-height: 200px; }
+  .challenge .editor-body textarea, .challenge .editor-body iframe { min-height: 200px; }
+  .challenge-result { padding: 10px 16px; font-size: 13.5px; border-top: 1px solid var(--line); display: none; }
+  .challenge-result.show { display: block; }
+  .challenge-result.pass { background: var(--good-soft); color: #0d6e4c; font-weight: 600; }
+  .challenge-result.fail { background: var(--bad-soft); color: #8a1f31; }
+  .challenge-foot {
+    padding: 8px 12px; background: #f6f2ea; border-top: 1px solid var(--line);
+    display: flex; gap: 6px; justify-content: space-between; align-items: center;
+  }
+  .hint-toggle { background: none; border: none; color: var(--accent); font-size: 12px; cursor: pointer; text-decoration: underline; padding: 0; }
+
+  /* Tag swatch */
+  .tag-swatch { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 8px; margin: 14px 0; }
+  .tag-swatch .item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px; box-shadow: var(--shadow-sm); }
+  .tag-swatch .item .tag {
+    font-family: "SF Mono",monospace; font-size: 12px; color: var(--accent-ink);
+    background: var(--accent-soft); padding: 1px 5px; border-radius: 3px; font-weight: 600; display: inline-block; margin-bottom: 4px;
+  }
+  .tag-swatch .item .desc { font-size: 12.5px; color: var(--ink-soft); }
+
+  /* Cheatsheet */
+  .cheatsheet {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; margin: 18px 0; box-shadow: var(--shadow-sm);
+  }
+  .cheatsheet table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .cheatsheet th, .cheatsheet td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+  .cheatsheet th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .cheatsheet td:first-child { font-family: "SF Mono",monospace; color: var(--accent-ink); font-weight: 600; white-space: nowrap; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #e44d26 0%, #264de4 50%, #d4aa0f 100%);
+    color: white; padding: 48px 48px 60px; border-radius: 20px; margin-bottom: 48px;
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; right: -60px; bottom: -60px;
+    width: 240px; height: 240px; border-radius: 50%; background: rgba(255,255,255,0.1);
+  }
+  .hero h1 { font-size: 46px; line-height: 1.05; margin: 0 0 12px; letter-spacing: -0.025em; position: relative; z-index: 1; }
+  .hero p { font-size: 18px; color: rgba(255,255,255,0.92); max-width: 540px; margin: 0 0 24px; position: relative; z-index: 1; }
+  .hero .langs { display: flex; gap: 20px; position: relative; z-index: 1; }
+  .hero .lang-badge {
+    padding: 8px 16px; border-radius: 10px; font-weight: 700; font-size: 14px;
+    backdrop-filter: blur(4px);
+  }
+  .lang-html { background: rgba(228,77,38,0.35); }
+  .lang-css { background: rgba(38,77,228,0.35); }
+  .lang-js { background: rgba(240,219,79,0.3); color: #fff; }
+
+  /* Mark done row */
+  .mark-done-row { margin-top: 24px; padding-top: 18px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; align-items: center; }
+  .mark-done-row .next { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+  .mark-done-row .next:hover { text-decoration: underline; }
+  .check-btn { background: var(--good); color: white; border: none; padding: 7px 12px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .check-btn.done { background: #d4ecdf; color: #0d6e4c; }
+
+  /* Finish card */
+  .finish { background: linear-gradient(135deg, #1c9b6b, #5b5fef); color: white; border-radius: 20px; padding: 44px; text-align: center; margin-top: 36px; display: none; }
+  .finish.show { display: block; }
+  .finish h2 { font-size: 32px; margin: 0 0 8px; }
+  .finish p { font-size: 16px; color: rgba(255,255,255,0.9); }
+
+  /* Fill-in-the-blank */
+  .fill-blank {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; margin: 18px 0; box-shadow: var(--shadow-sm);
+  }
+  .fill-blank .q-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 8px; }
+  .fill-blank pre {
+    background: var(--code-bg); color: var(--code-ink); padding: 14px 16px; border-radius: var(--radius-sm);
+    font-family: "SF Mono",monospace; font-size: 13.5px; line-height: 1.7; margin: 10px 0;
+  }
+  .fill-blank input.blank {
+    background: #2a2c40; border: 1.5px dashed #5a5c80; color: #a3e6a3;
+    padding: 2px 8px; border-radius: 4px; font-family: "SF Mono",monospace;
+    font-size: 13px; width: 120px; outline: none;
+  }
+  .fill-blank input.blank:focus { border-color: var(--accent); }
+  .fill-blank input.blank.correct { border-color: var(--good); border-style: solid; background: #1a3028; }
+  .fill-blank input.blank.wrong { border-color: var(--bad); border-style: solid; background: #301a1e; }
+  .fill-blank .check-row { margin-top: 10px; display: flex; gap: 10px; align-items: center; }
+  .fill-blank .result { font-size: 13px; }
+
+  /* Responsive */
+  @media (max-width: 880px) {
+    .layout { grid-template-columns: 1fr; }
+    aside.sidebar { position: static; height: auto; padding: 14px; }
+    main { padding: 20px; }
+    .editor-body { grid-template-columns: 1fr; }
+    .editor-body textarea { border-right: none; border-bottom: 1px solid #0d0e16; }
+    .hero { padding: 28px 24px; }
+    .hero h1 { font-size: 32px; }
+    .lesson h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">Web Dev 101</div>
+    <div class="brand-sub">HTML + CSS + JavaScript</div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">0 of 12 lessons complete</div>
+    <nav>
+      <div class="nav-group-label"><span class="dot" style="background: var(--accent-html);"></span> HTML</div>
+      <ol id="lessonNav">
+        <li><a href="#welcome">The Big Picture</a></li>
+        <li><a href="#html-basics">HTML Foundations</a></li>
+        <li><a href="#html-forms">Forms and Structure</a></li>
+      </ol>
+      <div class="nav-group-label"><span class="dot" style="background: var(--accent-css);"></span> CSS</div>
+      <ol style="counter-reset: lesson 3;">
+        <li><a href="#css-intro">Adding Style</a></li>
+        <li><a href="#css-box">The Box Model</a></li>
+        <li><a href="#css-layout">Flexbox Layout</a></li>
+        <li><a href="#css-effects">Selectors and Effects</a></li>
+      </ol>
+      <div class="nav-group-label"><span class="dot" style="background: var(--accent-js);"></span> JavaScript</div>
+      <ol style="counter-reset: lesson 7;">
+        <li><a href="#js-intro">Variables and Types</a></li>
+        <li><a href="#js-dom">Changing the Page</a></li>
+        <li><a href="#js-events">Click Handlers</a></li>
+        <li><a href="#js-logic">Logic and Loops</a></li>
+        <li><a href="#final">Final Project</a></li>
+      </ol>
+    </nav>
+    <div class="sidebar-footer">
+      Progress saves in your browser.
+      <br><button id="resetBtn">Reset progress</button>
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- HERO -->
+    <div class="hero">
+      <h1>Three languages.<br>One web page.</h1>
+      <p>Every website in the world is built with HTML, CSS, and JavaScript. Learn all three in one interactive tutorial.</p>
+      <div class="langs">
+        <div class="lang-badge lang-html">HTML</div>
+        <div class="lang-badge lang-css">CSS</div>
+        <div class="lang-badge lang-js">JS</div>
+      </div>
+    </div>
+
+    <!-- ========== LESSON 1: WELCOME ========== -->
+    <section class="lesson" id="welcome">
+      <div class="eyebrow html">Lesson 1</div>
+      <h1>The three languages of the web.</h1>
+      <p>Every web page uses three technologies. Think of them like building a house:</p>
+      <ul>
+        <li><strong>HTML</strong> is the structure -- the walls, the rooms, the doors. It says WHAT is on the page.</li>
+        <li><strong>CSS</strong> is the paint and decor. It says how things LOOK.</li>
+        <li><strong>JavaScript</strong> is the electricity and plumbing. It makes things DO stuff.</li>
+      </ul>
+      <p>This tutorial teaches all three. The left side of each editor is where you write code. The right side shows the live result.</p>
+
+      <h2>Your first taste of all three</h2>
+      <p>Edit the text, the colors, and click the button. All three languages work together in one file.</p>
+
+      <div class="editor" data-starter="<style>&#10;  body { font-family: sans-serif; padding: 20px; }&#10;  h1 { color: #e44d26; }&#10;  button {&#10;    background: #264de4; color: white;&#10;    border: none; padding: 10px 20px;&#10;    border-radius: 8px; font-size: 16px;&#10;    cursor: pointer;&#10;  }&#10;</style>&#10;&#10;<h1>Hello, World</h1>&#10;<p>Try changing the heading text or the color above.</p>&#10;<button onclick=&quot;alert('You clicked it!')&quot;>Click me</button>">
+        <div class="editor-head"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="label" style="font-family: 'SF Mono',monospace; font-size: 11px; color: var(--muted);">index.html</div></div>
+        <div class="editor-body"><textarea spellcheck="false"></textarea><iframe sandbox="allow-scripts allow-same-origin"></iframe></div>
+        <div class="editor-foot"><button class="btn sec" data-action="reset">Reset</button></div>
+      </div>
+
+      <div class="callout"><strong>Notice:</strong> The &lt;style&gt; tag is CSS. The <code class="i">onclick</code> attribute runs JavaScript. And the rest is HTML. They all live in the same file for now.</div>
+
+      <div class="mark-done-row">
+        <button class="check-btn" data-complete="welcome">Mark lesson complete</button>
+        <a class="next" href="#html-basics">Next: HTML Foundations -&gt;</a>
+      </div>
+    </section>
+
+    <!-- ========== LESSON 2: HTML BASICS ========== -->
+    <section class="lesson" id="html-basics">
+      <div class="eyebrow html">Lesson 2</div>
+      <h1>HTML foundations.</h1>
+      <p>An HTML page has a skeleton: <code class="i">&lt;!DOCTYPE html&gt;</code> at the top, a <code class="i">&lt;head&gt;</code> for settings, and a <code class="i">&lt;body&gt;</code> for everything visible.</p>
+
+      <h2>Tags are the building blocks</h2>
+      <p>A tag wraps content in an opening and closing piece. The closing has a slash:</p>
+      <pre class="snippet"><span class="t">&lt;p&gt;</span>This is a paragraph.<span class="t">&lt;/p&gt;</span></pre>
+
+      <h2>The essential tags</h2>
+      <div class="tag-swatch">
+        <div class="item"><div class="tag">&lt;h1&gt;-&lt;h6&gt;</div><div class="desc">Headings, big to small</div></div>
+        <div class="item"><div class="tag">&lt;p&gt;</div><div class="desc">Paragraph of text</div></div>
+        <div class="item"><div class="tag">&lt;a href&gt;</div><div class="desc">Link to another page</div></div>
+        <div class="item"><div class="tag">&lt;img&gt;</div><div class="desc">Image (self-closing)</div></div>
+        <div class="item"><div class="tag">&lt;ul&gt; / &lt;ol&gt;</div><div class="desc">Bullet or numbered list</div></div>
+        <div class="item"><div class="tag">&lt;li&gt;</div><div class="desc">A list item</div></div>
+        <div class="item"><div class="tag">&lt;strong&gt;</div><div class="desc">Bold/important</div></div>
+        <div class="item"><div class="tag">&lt;em&gt;</div><div class="desc">Italic/emphasis</div></div>
+        <div class="item"><div class="tag">&lt;div&gt;</div><div class="desc">Generic box (block)</div></div>
+        <div class="item"><div class="tag">&lt;span&gt;</div><div class="desc">Generic box (inline)</div></div>
+        <div class="item"><div class="tag">&lt;br&gt;</div><div class="desc">Line break</div></div>
+        <div class="item"><div class="tag">&lt;hr&gt;</div><div class="desc">Horizontal line</div></div>
+      </div>
+
+      <h2>Attributes</h2>
+      <p>Tags can have <strong>attributes</strong>: extra settings inside the opening tag. You've already seen <code class="i">href</code> on links and <code class="i">src</code> on images. Format: <code class="i">name="value"</code>.</p>
+
+      <pre class="snippet"><span class="t">&lt;a <span class="a">href</span>=<span class="s">"https://wikipedia.org"</span>&gt;</span>Wikipedia<span class="t">&lt;/a&gt;</span>
+<span class="t">&lt;img <span class="a">src</span>=<span class="s">"photo.jpg"</span> <span class="a">alt</span>=<span class="s">"My photo"</span>&gt;</span></pre>
+
+      <h2>Build a mini page</h2>
+      <div class="editor" data-starter="<h1>My Favorite Animal</h1>&#10;<p>I like <strong>dogs</strong> because they are <em>loyal</em>.</p>&#10;&#10;<h2>Top 3 Breeds</h2>&#10;<ol>&#10;  <li>Golden Retriever</li>&#10;  <li>German Shepherd</li>&#10;  <li>Labrador</li>&#10;</ol>&#10;&#10;<h2>A Photo</h2>&#10;<img src=&quot;https://picsum.photos/seed/dog/280/180&quot; alt=&quot;A dog&quot;>&#10;&#10;<hr>&#10;<p>Learn more on <a href=&quot;https://en.wikipedia.org/wiki/Dog&quot;>Wikipedia</a>.</p>">
+        <div class="editor-head"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="label" style="font-family: 'SF Mono',monospace; font-size: 11px; color: var(--muted);">index.html</div></div>
+        <div class="editor-body"><textarea spellcheck="false"></textarea><iframe sandbox="allow-scripts allow-same-origin"></iframe></div>
+        <div class="editor-foot"><button class="btn sec" data-action="reset">Reset</button></div>
+      </div>
+
+      <div class="quiz" data-quiz="html-1">
+        <div class="q-label">Quick Check</div>
+        <p class="question">Which tag makes text show as a link you can click?</p>
+        <div class="options">
+          <button class="option" data-correct="false">&lt;link&gt;</button>
+          <button class="option" data-correct="true">&lt;a&gt;</button>
+          <button class="option" data-correct="false">&lt;url&gt;</button>
+          <button class="option" data-correct="false">&lt;href&gt;</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="mark-done-row">
+        <button class="check-btn" data-complete="html-basics">Mark lesson complete</button>
+        <a class="next" href="#html-forms">Next: Forms and Structure -&gt;</a>
+      </div>
+    </section>
+
+    <!-- ========== LESSON 3: HTML FORMS ========== -->
+    <section class="lesson" id="html-forms">
+      <div class="eyebrow html">Lesson 3</div>
+      <h1>Forms let users type things in.</h1>
+      <p>Every login box, search bar, and sign-up page is a form. The key ingredients:</p>
+
+      <div class="tag-swatch">
+        <div class="item"><div class="tag">&lt;form&gt;</div><div class="desc">Wraps the whole form</div></div>
+        <div class="item"><div class="tag">&lt;input type="text"&gt;</div><div class="desc">Text box</div></div>
+        <div class="item"><div class="tag">&lt;input type="email"&gt;</div><div class="desc">Email (validated)</div></div>
+        <div class="item"><div class="tag">&lt;input type="password"&gt;</div><div class="desc">Hidden characters</div></div>
+        <div class="item"><div class="tag">&lt;input type="checkbox"&gt;</div><div class="desc">Tick box</div></div>
+        <div class="item"><div class="tag">&lt;input type="number"&gt;</div><div class="desc">Numbers only</div></div>
+        <div class="item"><div class="tag">&lt;input type="color"&gt;</div><div class="desc">Color picker</div></div>
+        <div class="item"><div class="tag">&lt;textarea&gt;</div><div class="desc">Multi-line text</div></div>
+        <div class="item"><div class="tag">&lt;select&gt;</div><div class="desc">Dropdown menu</div></div>
+        <div class="item"><div class="tag">&lt;button&gt;</div><div class="desc">Clickable button</div></div>
+        <div class="item"><div class="tag">&lt;label&gt;</div><div class="desc">Label for an input</div></div>
+      </div>
+
+      <h2>Semantic structure tags</h2>
+      <p>HTML5 tags that describe sections of the page, replacing generic divs:</p>
+      <pre class="snippet"><span class="t">&lt;header&gt;</span> ... <span class="t">&lt;/header&gt;</span>   <span class="c">&lt;!-- top of page --&gt;</span>
+<span class="t">&lt;nav&gt;</span>    ... <span class="t">&lt;/nav&gt;</span>      <span class="c">&lt;!-- navigation links --&gt;</span>
+<span class="t">&lt;main&gt;</span>   ... <span class="t">&lt;/main&gt;</span>     <span class="c">&lt;!-- primary content --&gt;</span>
+<span class="t">&lt;section&gt;</span>... <span class="t">&lt;/section&gt;</span>  <span class="c">&lt;!-- a themed block --&gt;</span>
+<span class="t">&lt;article&gt;</span>... <span class="t">&lt;/article&gt;</span>  <span class="c">&lt;!-- standalone piece --&gt;</span>
+<span class="t">&lt;footer&gt;</span> ... <span class="t">&lt;/footer&gt;</span>   <span class="c">&lt;!-- bottom of page --&gt;</span></pre>
+
+      <h2>Try: a contact form</h2>
+      <div class="editor" data-starter="<h2>Contact Us</h2>&#10;<form>&#10;  <p>&#10;    <label>Name:</label><br>&#10;    <input type=&quot;text&quot; placeholder=&quot;Your name&quot;>&#10;  </p>&#10;  <p>&#10;    <label>Email:</label><br>&#10;    <input type=&quot;email&quot; placeholder=&quot;you@mail.com&quot;>&#10;  </p>&#10;  <p>&#10;    <label>Message:</label><br>&#10;    <textarea rows=&quot;4&quot; cols=&quot;30&quot; placeholder=&quot;Write here...&quot;></textarea>&#10;  </p>&#10;  <p>&#10;    <label><input type=&quot;checkbox&quot;> Send me a copy</label>&#10;  </p>&#10;  <button>Send</button>&#10;</form>">
+        <div class="editor-head"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="label" style="font-family: 'SF Mono',monospace; font-size: 11px; color: var(--muted);">index.html</div></div>
+        <div class="editor-body"><textarea spellcheck="false"></textarea><iframe sandbox="allow-scripts allow-same-origin"></iframe></div>
+        <div class="editor-foot"><button class="btn sec" data-action="reset">Reset</button></div>
+      </div>
+
+      <div class="challenge" data-challenge="html-form">
+        <div class="challenge-head html-ch">
+          <div class="pill">Challenge</div>
+          <h4>Build a sign-up form</h4>
+          <p>Make a &lt;form&gt; with: an email input, a password input, a checkbox, and a button.</p>
+        </div>
+        <div class="editor-body"><textarea spellcheck="false"></textarea><iframe sandbox="allow-scripts allow-same-origin"></iframe></div>
+        <div class="challenge-foot">
+          <button class="hint-toggle" data-action="hint">Show hint</button>
+          <button class="btn" data-action="check">Check my work</button>
+        </div>
+        <div class="challenge-result"></div>
+      </div>
+
+      <div class="mark-done-row">
+        <button class="check-btn" data-complete="html-forms">Mark lesson complete</button>
+        <a class="next" href="#css-intro">Next: Adding Style -&gt;</a>
+      </div>
+    </section>
+
+    <!-- ========== LESSON 4: CSS INTRO ========== -->
+    <section class="lesson" id="css-intro">
+      <div class="eyebrow css">Lesson 4</div>
+      <h1>Make it pretty with CSS.</h1>
+      <p>CSS stands for <strong>Cascading Style Sheets</strong>. It controls colors, fonts, spacing, and layout. You write CSS rules inside a <code class="i">&lt;style&gt;</code> tag.</p>
+
+      <h2>The anatomy of a CSS rule</h2>
+      <pre class="snippet"><span class="t">h1</span> {
+  <span class="a">color</span>: <span class="s">navy</span>;
+  <span class="a">font-size</span>: <span class="n">32px</span>;
+  <span class="a">font-family</span>: <span class="s">sans-serif</span>;
+}</pre>
+      <p><code class="i">h1</code> is the <strong>selector</strong> (which element to style). Inside the braces are <strong>declarations</strong>: a property, a colon, a value, and a semicolon.</p>
+
+      <h2>Colors</h2>
+      <p>You can set colors by name (<code class="i">red</code>, <code class="i">teal</code>, <code class="i">coral</code>) or hex code (<code class="i">#ff6600</code>) or rgb (<code class="i">rgb(255, 100, 0)</code>).</p>
+
+      <h2>Common properties</h2>
+      <div class="cheatsheet">
+        <table>
+          <tr><th>Property</th><th>What it does</th></tr>
+          <tr><td>color</td><td>Text color</td></tr>
+          <tr><td>background</td><td>Background color or image</td></tr>
+          <tr><td>font-size</td><td>How big the text is</td></tr>
+          <tr><td>font-family</td><td>Which font to use</td></tr>
+          <tr><td>font-weight</td><td>bold, normal, 300-900</td></tr>
+          <tr><td>text-align</td><td>left, center, right</td></tr>
+          <tr><td>border</td><td>Border around an element</td></tr>
+          <tr><td>border-radius</td><td>Round the corners</td></tr>
+          <tr><td>width / height</td><td>Size of the element</td></tr>
+        </table>
+      </div>
+
+      <h2>Try styling this page</h2>
+      <div class="editor" data-starter="<style>&#10;  body {&#10;    font-family: sans-serif;&#10;    background: #f0f4f8;&#10;    padding: 24px;&#10;  }&#10;  h1 {&#10;    color: #264de4;&#10;    font-size: 36px;&#10;  }&#10;  p {&#10;    color: #333;&#10;    line-height: 1.6;&#10;  }&#10;  .highlight {&#10;    background: yellow;&#10;    padding: 2px 6px;&#10;    border-radius: 4px;&#10;  }&#10;</style>&#10;&#10;<h1>Styled Page</h1>&#10;<p>This paragraph is styled with CSS.</p>&#10;<p>This word is <span class=&quot;highlight&quot;>highlighted</span>.</p>">
+        <div class="editor-head"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="label" style="font-family: 'SF Mono',monospace; font-size: 11px; color: var(--muted);">index.html</div></div>
+        <div class="editor-body"><textarea spellcheck="false"></textarea><iframe sandbox="allow-scripts allow-same-origin"></iframe></div>
+        <div class="editor-foot"><button class="btn sec" data-action="reset">Reset</button></div>
+      </div>
+
+      <div class="quiz" data-quiz="css-1">
+        <div class="q-label">Quick Check</div>
+        <p class="question">Which CSS property changes the text color?</p>
+        <div class="options">
+          <button class="option" data-correct="false">font-color</button>
+          <button class="option" data-correct="false">text-color</button>
+          <button class="option" data-correct="true">color</button>
+          <button class="option" data-correct="false">foreground</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="mark-done-row">
+        <button class="check-btn" data-complete="css-intro">Mark lesson complete</button>
+        <a class="next" href="#css-box">Next: The Box Model -&gt;</a>
+      </div>
+    </section>
+
+    <!-- ========== LESSON 5: BOX MODEL ========== -->
+    <section class="lesson" id="css-box">
+      <div class="eyebrow css">Lesson 5</div>
+      <h1>Every element is a box.</h1>
+      <p>CSS treats every element as a rectangular box. From the inside out, that box has four layers:</p>
+      <ol>
+        <li><strong>Content</strong> -- the text or image itself.</li>
+        <li><strong>Padding</strong> -- space between content and border.</li>
+        <li><strong>Border</strong> -- a line around the padding.</li>
+        <li><strong>Margin</strong> -- space between this box and its neighbors.</li>
+      </ol>
+
+      <div class="callout"><strong>Memory trick:</strong> Think of a picture in a frame. The picture is the content. The matting is the padding. The frame is the border. The gap between frames on the wall is the margin.</div>
+
+      <h2>See each layer</h2>
+      <p>Change the values below and watch the box change. Try setting <code class="i">padding: 40px</code> or <code class="i">margin: 0</code>.</p>
+
+      <div class="editor" data-starter="<style>&#10;  .box {&#10;    width: 200px;&#10;    padding: 20px;&#10;    border: 3px solid #264de4;&#10;    margin: 30px;&#10;    background: #eef0ff;&#10;    font-family: sans-serif;&#10;    font-size: 14px;&#10;    color: #333;&#10;  }&#10;  .label {&#10;    background: #264de4;&#10;    color: white;&#10;    padding: 2px 8px;&#10;    border-radius: 4px;&#10;    font-size: 11px;&#10;    font-weight: bold;&#10;    display: inline-block;&#10;    margin-bottom: 6px;&#10;  }&#10;</style>&#10;&#10;<div class=&quot;box&quot;>&#10;  <span class=&quot;label&quot;>I am a box</span><br>&#10;  width: 200px<br>&#10;  padding: 20px<br>&#10;  border: 3px<br>&#10;  margin: 30px&#10;</div>&#10;<div class=&quot;box&quot; style=&quot;background: #fff5e0; border-color: #b87a00;&quot;>&#10;  <span class=&quot;label&quot; style=&quot;background: #b87a00;&quot;>I am another box</span><br>&#10;  Notice the margin between us.&#10;</div>">
+        <div class="editor-head"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="label" style="font-family: 'SF Mono',monospace; font-size: 11px; color: var(--muted);">index.html</div></div>
+        <div class="editor-body"><textarea spellcheck="false"></textarea><iframe sandbox="allow-scripts allow-same-origin"></iframe></div>
+        <div class="editor-foot"><button class="btn sec" data-action="reset">Reset</button></div>
+      </div>
+
+      <div class="fill-blank" id="fill-box">
+        <div class="q-label">Fill in the blank</div>
+        <p style="color: var(--ink-soft); font-size: 14.5px; margin: 0 0 6px;">Complete the CSS rule to add 20px of inner space and a 2px solid black border:</p>
+        <pre>.card {
+  <input class="blank" data-answer="padding" placeholder="???">: 20px;
+  <input class="blank" data-answer="border" placeholder="???">: 2px solid black;
+}</pre>
+        <div class="check-row">
+          <button class="btn" data-action="fill-check">Check</button>
+          <span class="result"></span>
+        </div>
+      </div>
+
+      <div class="mark-done-row">
+        <button class="check-btn" data-complete="css-box">Mark lesson complete</button>
+        <a class="next" href="#css-layout">Next: Flexbox Layout -&gt;</a>
+      </div>
+    </section>
+
+    <!-- ========== LESSON 6: FLEXBOX ========== -->
+    <section class="lesson" id="css-layout">
+      <div class="eyebrow css">Lesson 6</div>
+      <h1>Flexbox: put things side by side.</h1>
+      <p>By default, block elements stack vertically. <strong>Flexbox</strong> is the modern way to lay items out in a row or column.</p>
+
+      <pre class="snippet"><span class="t">.row</span> {
+  <span class="a">display</span>: <span class="s">flex</span>;
+  <span class="a">gap</span>: <span class="n">16px</span>;
+}</pre>
+      <p>That is it. The children of <code class="i">.row</code> will line up side by side with 16px of space between them.</p>
+
+      <h2>Useful flex properties</h2>
+      <div class="cheatsheet">
+        <table>
+          <tr><th>Property</th><th>What it does</th></tr>
+          <tr><td>display: flex</td><td>Activates flexbox on this container</td></tr>
+          <tr><td>gap</td><td>Space between children</td></tr>
+          <tr><td>justify-content</td><td>Horizontal alignment (center, space-between, etc.)</td></tr>
+          <tr><td>align-items</td><td>Vertical alignment (center, stretch, etc.)</td></tr>
+          <tr><td>flex-direction</td><td>row (default) or column</td></tr>
+          <tr><td>flex-wrap</td><td>wrap -- allow items to break to next line</td></tr>
+          <tr><td>flex: 1</td><td>Makes a child grow to fill available space</td></tr>
+        </table>
+      </div>
+
+      <h2>A card layout with flexbox</h2>
+      <div class="editor" data-starter="<style>&#10;  body { font-family: sans-serif; padding: 20px; background: #f4f4f8; }&#10;  .cards {&#10;    display: flex;&#10;    gap: 16px;&#10;    flex-wrap: wrap;&#10;  }&#10;  .card {&#10;    background: white;&#10;    border: 1px solid #ddd;&#10;    border-radius: 12px;&#10;    padding: 20px;&#10;    flex: 1;&#10;    min-width: 140px;&#10;  }&#10;  .card h3 { margin: 0 0 8px; color: #264de4; }&#10;  .card p { margin: 0; color: #555; font-size: 14px; }&#10;</style>&#10;&#10;<h2>Our Team</h2>&#10;<div class=&quot;cards&quot;>&#10;  <div class=&quot;card&quot;>&#10;    <h3>Alice</h3>&#10;    <p>Designer</p>&#10;  </div>&#10;  <div class=&quot;card&quot;>&#10;    <h3>Bob</h3>&#10;    <p>Developer</p>&#10;  </div>&#10;  <div class=&quot;card&quot;>&#10;    <h3>Carol</h3>&#10;    <p>Manager</p>&#10;  </div>&#10;</div>">
+        <div class="editor-head"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="label" style="font-family: 'SF Mono',monospace; font-size: 11px; color: var(--muted);">index.html</div></div>
+        <div class="editor-body"><textarea spellcheck="false"></textarea><iframe sandbox="allow-scripts allow-same-origin"></iframe></div>
+        <div class="editor-foot"><button class="btn sec" data-action="reset">Reset</button></div>
+      </div>
+
+      <div class="challenge" data-challenge="css-flex">
+        <div class="challenge-head css-ch">
+          <div class="pill">Challenge</div>
+          <h4>Center a box on the page</h4>
+          <p>Use display: flex, justify-content, and align-items on the body to center a .box div both horizontally and vertically.</p>
+        </div>
+        <div class="editor-body"><textarea spellcheck="false"></textarea><iframe sandbox="allow-scripts allow-same-origin"></iframe></div>
+        <div class="challenge-foot">
+          <button class="hint-toggle" data-action="hint">Show hint</button>
+          <button class="btn" data-action="check">Check my work</button>
+        </div>
+        <div class="challenge-result"></div>
+      </div>
+
+      <div class="mark-done-row">
+        <button class="check-btn" data-complete="css-layout">Mark lesson complete</button>
+        <a class="next" href="#css-effects">Next: Selectors and Effects -&gt;</a>
+      </div>
+    </section>
+
+    <!-- ========== LESSON 7: SELECTORS AND EFFECTS ========== -->
+    <section class="lesson" id="css-effects">
+      <div class="eyebrow css">Lesson 7</div>
+      <h1>Target exactly what you want.</h1>
+      <p>CSS selectors let you pick which elements get which styles.</p>
+
+      <div class="cheatsheet">
+        <table>
+          <tr><th>Selector</th><th>What it picks</th></tr>
+          <tr><td>h1</td><td>All &lt;h1&gt; elements</td></tr>
+          <tr><td>.card</td><td>Any element with class="card"</td></tr>
+          <tr><td>#logo</td><td>The ONE element with id="logo"</td></tr>
+          <tr><td>div p</td><td>Any &lt;p&gt; inside a &lt;div&gt;</td></tr>
+          <tr><td>a:hover</td><td>A link when the mouse is over it</td></tr>
+          <tr><td>button:active</td><td>A button while being clicked</td></tr>
+          <tr><td>::placeholder</td><td>The placeholder text in an input</td></tr>
+        </table>
+      </div>
+
+      <h2>Transitions: smooth changes</h2>
+      <p>Add <code class="i">transition</code> to make any property animate smoothly when it changes (like on hover):</p>
+      <pre class="snippet"><span class="t">.card</span> {
+  <span class="a">background</span>: <span class="s">white</span>;
+  <span class="a">transition</span>: <span class="s">background 0.3s, transform 0.3s</span>;
+}
+<span class="t">.card:hover</span> {
+  <span class="a">background</span>: <span class="s">#eef0ff</span>;
+  <span class="a">transform</span>: <span class="s">translateY(-4px)</span>;
+}</pre>
+
+      <h2>Try hover effects</h2>
+      <div class="editor" data-starter="<style>&#10;  body { font-family: sans-serif; padding: 20px; }&#10;  .btn {&#10;    background: #264de4;&#10;    color: white;&#10;    border: none;&#10;    padding: 12px 24px;&#10;    border-radius: 8px;&#10;    font-size: 16px;&#10;    cursor: pointer;&#10;    transition: background 0.2s, transform 0.2s;&#10;  }&#10;  .btn:hover {&#10;    background: #1a35a8;&#10;    transform: scale(1.05);&#10;  }&#10;  .btn:active {&#10;    transform: scale(0.97);&#10;  }&#10;&#10;  .link {&#10;    color: #264de4;&#10;    text-decoration: none;&#10;    border-bottom: 2px solid transparent;&#10;    transition: border-bottom-color 0.2s;&#10;  }&#10;  .link:hover {&#10;    border-bottom-color: #264de4;&#10;  }&#10;</style>&#10;&#10;<button class=&quot;btn&quot;>Hover me</button>&#10;<br><br>&#10;<a href=&quot;#&quot; class=&quot;link&quot;>Hover this link</a>">
+        <div class="editor-head"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="label" style="font-family: 'SF Mono',monospace; font-size: 11px; color: var(--muted);">index.html</div></div>
+        <div class="editor-body"><textarea spellcheck="false"></textarea><iframe sandbox="allow-scripts allow-same-origin"></iframe></div>
+        <div class="editor-foot"><button class="btn sec" data-action="reset">Reset</button></div>
+      </div>
+
+      <div class="quiz" data-quiz="css-2">
+        <div class="q-label">Quick Check</div>
+        <p class="question">Which selector targets an element when the mouse hovers over it?</p>
+        <div class="options">
+          <button class="option" data-correct="false">.element.hover</button>
+          <button class="option" data-correct="true">.element:hover</button>
+          <button class="option" data-correct="false">.element[hover]</button>
+          <button class="option" data-correct="false">.element > hover</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="mark-done-row">
+        <button class="check-btn" data-complete="css-effects">Mark lesson complete</button>
+        <a class="next" href="#js-intro">Next: JavaScript Variables -&gt;</a>
+      </div>
+    </section>
+
+    <!-- ========== LESSON 8: JS INTRO ========== -->
+    <section class="lesson" id="js-intro">
+      <div class="eyebrow js">Lesson 8</div>
+      <h1>JavaScript: making things happen.</h1>
+      <p>JavaScript (JS) is a <strong>programming language</strong>. Unlike HTML and CSS, it can make decisions, repeat actions, and respond to what users do. You write it inside a <code class="i">&lt;script&gt;</code> tag.</p>
+
+      <h2>Variables: storing information</h2>
+      <p>A variable is a named container for a value. Use <code class="i">let</code> to create one:</p>
+      <pre class="snippet"><span class="k">let</span> name = <span class="s">"Alice"</span>;
+<span class="k">let</span> age = <span class="n">16</span>;
+<span class="k">let</span> isCool = <span class="n">true</span>;</pre>
+      <p>Use <code class="i">const</code> instead of <code class="i">let</code> if the value will never change.</p>
+
+      <h2>Data types</h2>
+      <div class="cheatsheet">
+        <table>
+          <tr><th>Type</th><th>Example</th><th>What it is</th></tr>
+          <tr><td>String</td><td>"hello"</td><td>Text, in quotes</td></tr>
+          <tr><td>Number</td><td>42, 3.14</td><td>A number, no quotes</td></tr>
+          <tr><td>Boolean</td><td>true / false</td><td>Yes or no</td></tr>
+          <tr><td>Array</td><td>["a", "b", "c"]</td><td>A list of values</td></tr>
+          <tr><td>Object</td><td>{name: "Al", age: 16}</td><td>A bundle of key/value pairs</td></tr>
+        </table>
+      </div>
+
+      <h2>console.log -- your best friend</h2>
+      <p><code class="i">console.log()</code> prints a value to the console panel (below the code). It does not show on the page -- it is for debugging.</p>
+
+      <h2>Functions: reusable instructions</h2>
+      <pre class="snippet"><span class="k">function</span> <span class="f">greet</span>(name) {
+  <span class="k">return</span> <span class="s">"Hello, "</span> + name + <span class="s">"!"</span>;
+}
+
+<span class="f">console.log</span>(<span class="f">greet</span>(<span class="s">"Alice"</span>)); <span class="c">// Hello, Alice!</span></pre>
+
+      <h2>Try it</h2>
+      <p>The console output appears below the editor. Try changing the values and adding more <code class="i">console.log</code> calls.</p>
+
+      <div class="editor has-console" data-starter="<p id=&quot;output&quot;></p>&#10;&#10;<script>&#10;  let name = &quot;Alice&quot;;&#10;  let age = 16;&#10;  let hobbies = [&quot;coding&quot;, &quot;drawing&quot;, &quot;gaming&quot;];&#10;&#10;  console.log(&quot;Name:&quot;, name);&#10;  console.log(&quot;Age:&quot;, age);&#10;  console.log(&quot;Hobbies:&quot;, hobbies);&#10;  console.log(&quot;First hobby:&quot;, hobbies[0]);&#10;&#10;  function describe(n, a) {&#10;    return n + &quot; is &quot; + a + &quot; years old.&quot;;&#10;  }&#10;&#10;  // Show it on the page too&#10;  document.getElementById(&quot;output&quot;).textContent = describe(name, age);&#10;<\/script>">
+        <div class="editor-head"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="label" style="font-family: 'SF Mono',monospace; font-size: 11px; color: var(--muted);">index.html</div></div>
+        <div class="editor-body"><textarea spellcheck="false"></textarea><iframe sandbox="allow-scripts allow-same-origin" style="display:none;"></iframe></div>
+        <div class="console-panel"></div>
+        <div class="editor-foot"><button class="btn" data-action="run">Run</button><button class="btn sec" data-action="reset">Reset</button></div>
+      </div>
+
+      <div class="quiz" data-quiz="js-1">
+        <div class="q-label">Quick Check</div>
+        <p class="question">Which keyword creates a variable whose value CAN change later?</p>
+        <div class="options">
+          <button class="option" data-correct="false">const</button>
+          <button class="option" data-correct="true">let</button>
+          <button class="option" data-correct="false">var</button>
+          <button class="option" data-correct="false">def</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="mark-done-row">
+        <button class="check-btn" data-complete="js-intro">Mark lesson complete</button>
+        <a class="next" href="#js-dom">Next: Changing the Page -&gt;</a>
+      </div>
+    </section>
+
+    <!-- ========== LESSON 9: DOM ========== -->
+    <section class="lesson" id="js-dom">
+      <div class="eyebrow js">Lesson 9</div>
+      <h1>JavaScript can change the page.</h1>
+      <p>The <strong>DOM</strong> (Document Object Model) is the browser's live map of every element on the page. JavaScript can read it, change it, add to it, or delete from it.</p>
+
+      <h2>Finding elements</h2>
+      <pre class="snippet"><span class="c">// Find one element by CSS selector</span>
+<span class="k">const</span> title = document.<span class="f">querySelector</span>(<span class="s">"h1"</span>);
+<span class="k">const</span> box = document.<span class="f">querySelector</span>(<span class="s">".card"</span>);
+<span class="k">const</span> logo = document.<span class="f">querySelector</span>(<span class="s">"#logo"</span>);
+
+<span class="c">// Find ALL matching elements (returns a list)</span>
+<span class="k">const</span> items = document.<span class="f">querySelectorAll</span>(<span class="s">"li"</span>);</pre>
+
+      <h2>Changing content and style</h2>
+      <pre class="snippet">title.<span class="a">textContent</span> = <span class="s">"New title!"</span>;
+title.<span class="a">style</span>.<span class="a">color</span> = <span class="s">"red"</span>;
+box.<span class="a">innerHTML</span> = <span class="s">"&lt;strong&gt;Bold text&lt;/strong&gt;"</span>;
+box.<span class="a">classList</span>.<span class="f">add</span>(<span class="s">"active"</span>);
+box.<span class="a">classList</span>.<span class="f">toggle</span>(<span class="s">"hidden"</span>);</pre>
+
+      <h2>Try it: change things on the fly</h2>
+      <div class="editor has-console" data-starter="<style>&#10;  body { font-family: sans-serif; padding: 20px; }&#10;  .highlight { background: yellow; padding: 2px 6px; }&#10;  .big { font-size: 32px; color: navy; }&#10;</style>&#10;&#10;<h1 id=&quot;title&quot;>Original Title</h1>&#10;<p id=&quot;msg&quot;>This text will change.</p>&#10;<ul id=&quot;list&quot;>&#10;  <li>Item A</li>&#10;  <li>Item B</li>&#10;</ul>&#10;&#10;<script>&#10;  // Change the title&#10;  const title = document.querySelector(&quot;#title&quot;);&#10;  title.textContent = &quot;I was changed by JavaScript!&quot;;&#10;  title.classList.add(&quot;big&quot;);&#10;&#10;  // Change the paragraph&#10;  const msg = document.querySelector(&quot;#msg&quot;);&#10;  msg.innerHTML = 'This word is <span class=&quot;highlight&quot;>highlighted</span> by JS.';&#10;&#10;  // Add a new item to the list&#10;  const list = document.querySelector(&quot;#list&quot;);&#10;  const newItem = document.createElement(&quot;li&quot;);&#10;  newItem.textContent = &quot;Item C (added by JS)&quot;;&#10;  list.appendChild(newItem);&#10;&#10;  console.log(&quot;Items:&quot;, list.children.length);&#10;<\/script>">
+        <div class="editor-head"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="label" style="font-family: 'SF Mono',monospace; font-size: 11px; color: var(--muted);">index.html</div></div>
+        <div class="editor-body"><textarea spellcheck="false"></textarea><iframe sandbox="allow-scripts allow-same-origin" style="display:none;"></iframe></div>
+        <div class="console-panel"></div>
+        <div class="editor-foot"><button class="btn" data-action="run">Run</button><button class="btn sec" data-action="reset">Reset</button></div>
+      </div>
+
+      <div class="mark-done-row">
+        <button class="check-btn" data-complete="js-dom">Mark lesson complete</button>
+        <a class="next" href="#js-events">Next: Click Handlers -&gt;</a>
+      </div>
+    </section>
+
+    <!-- ========== LESSON 10: EVENTS ========== -->
+    <section class="lesson" id="js-events">
+      <div class="eyebrow js">Lesson 10</div>
+      <h1>Respond when things happen.</h1>
+      <p>An <strong>event</strong> is something the user does: click a button, type in a box, move the mouse. You can tell JS to run a function when an event happens.</p>
+
+      <pre class="snippet"><span class="k">const</span> btn = document.<span class="f">querySelector</span>(<span class="s">"button"</span>);
+
+btn.<span class="f">addEventListener</span>(<span class="s">"click"</span>, <span class="k">function</span>() {
+  <span class="f">alert</span>(<span class="s">"You clicked!"</span>);
+});</pre>
+
+      <h2>Common events</h2>
+      <div class="cheatsheet">
+        <table>
+          <tr><th>Event</th><th>When it fires</th></tr>
+          <tr><td>"click"</td><td>User clicks the element</td></tr>
+          <tr><td>"input"</td><td>User types in an input/textarea</td></tr>
+          <tr><td>"submit"</td><td>A form is submitted</td></tr>
+          <tr><td>"mouseover"</td><td>Mouse moves onto element</td></tr>
+          <tr><td>"keydown"</td><td>A keyboard key is pressed</td></tr>
+        </table>
+      </div>
+
+      <h2>Build something interactive</h2>
+      <p>This demo has a counter, a name greeter, and a color changer. Edit them, add new features.</p>
+
+      <div class="editor has-console" data-starter="<style>&#10;  body { font-family: sans-serif; padding: 20px; }&#10;  button { padding: 8px 16px; font-size: 15px; border-radius: 6px; border: 1px solid #ccc; cursor: pointer; margin: 4px; }&#10;  input { padding: 8px; font-size: 15px; border: 1px solid #ccc; border-radius: 6px; }&#10;  #count { font-size: 48px; font-weight: bold; color: #264de4; }&#10;  #greeting { color: #555; margin-top: 12px; }&#10;</style>&#10;&#10;<h2>Counter</h2>&#10;<div id=&quot;count&quot;>0</div>&#10;<button id=&quot;addBtn&quot;>+1</button>&#10;<button id=&quot;subBtn&quot;>-1</button>&#10;<button id=&quot;resetBtn&quot;>Reset</button>&#10;&#10;<h2>Greeter</h2>&#10;<input id=&quot;nameInput&quot; type=&quot;text&quot; placeholder=&quot;Type your name&quot;>&#10;<p id=&quot;greeting&quot;>Type above to see a greeting.</p>&#10;&#10;<script>&#10;  // --- Counter ---&#10;  let count = 0;&#10;  const display = document.querySelector(&quot;#count&quot;);&#10;&#10;  document.querySelector(&quot;#addBtn&quot;).addEventListener(&quot;click&quot;, function() {&#10;    count++;&#10;    display.textContent = count;&#10;  });&#10;  document.querySelector(&quot;#subBtn&quot;).addEventListener(&quot;click&quot;, function() {&#10;    count--;&#10;    display.textContent = count;&#10;  });&#10;  document.querySelector(&quot;#resetBtn&quot;).addEventListener(&quot;click&quot;, function() {&#10;    count = 0;&#10;    display.textContent = count;&#10;  });&#10;&#10;  // --- Greeter ---&#10;  document.querySelector(&quot;#nameInput&quot;).addEventListener(&quot;input&quot;, function(e) {&#10;    const name = e.target.value;&#10;    const greeting = document.querySelector(&quot;#greeting&quot;);&#10;    if (name) {&#10;      greeting.textContent = &quot;Hello, &quot; + name + &quot;!&quot;;&#10;    } else {&#10;      greeting.textContent = &quot;Type above to see a greeting.&quot;;&#10;    }&#10;  });&#10;<\/script>">
+        <div class="editor-head"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="label" style="font-family: 'SF Mono',monospace; font-size: 11px; color: var(--muted);">index.html</div></div>
+        <div class="editor-body"><textarea spellcheck="false"></textarea><iframe sandbox="allow-scripts allow-same-origin" style="display:none;"></iframe></div>
+        <div class="console-panel"></div>
+        <div class="editor-foot"><button class="btn" data-action="run">Run</button><button class="btn sec" data-action="reset">Reset</button></div>
+      </div>
+
+      <div class="challenge" data-challenge="js-events">
+        <div class="challenge-head js-ch">
+          <div class="pill">Challenge</div>
+          <h4>Toggle dark mode</h4>
+          <p>Create a button. When clicked, it should change the body background to #1a1a2e and the text color to white. Click again to toggle back.</p>
+        </div>
+        <div class="editor-body"><textarea spellcheck="false"></textarea><iframe sandbox="allow-scripts allow-same-origin"></iframe></div>
+        <div class="challenge-foot">
+          <button class="hint-toggle" data-action="hint">Show hint</button>
+          <button class="btn" data-action="check">Check my work</button>
+        </div>
+        <div class="challenge-result"></div>
+      </div>
+
+      <div class="mark-done-row">
+        <button class="check-btn" data-complete="js-events">Mark lesson complete</button>
+        <a class="next" href="#js-logic">Next: Logic and Loops -&gt;</a>
+      </div>
+    </section>
+
+    <!-- ========== LESSON 11: LOGIC ========== -->
+    <section class="lesson" id="js-logic">
+      <div class="eyebrow js">Lesson 11</div>
+      <h1>Make decisions with code.</h1>
+
+      <h2>if / else</h2>
+      <pre class="snippet"><span class="k">let</span> score = <span class="n">85</span>;
+
+<span class="k">if</span> (score >= <span class="n">90</span>) {
+  <span class="f">console.log</span>(<span class="s">"A"</span>);
+} <span class="k">else if</span> (score >= <span class="n">80</span>) {
+  <span class="f">console.log</span>(<span class="s">"B"</span>);
+} <span class="k">else</span> {
+  <span class="f">console.log</span>(<span class="s">"C or below"</span>);
+}</pre>
+
+      <h2>Comparison operators</h2>
+      <div class="cheatsheet">
+        <table>
+          <tr><th>Operator</th><th>Meaning</th></tr>
+          <tr><td>===</td><td>Equals (use this, not ==)</td></tr>
+          <tr><td>!==</td><td>Not equal</td></tr>
+          <tr><td>&gt; &lt;</td><td>Greater / less than</td></tr>
+          <tr><td>&gt;= &lt;=</td><td>Greater/less or equal</td></tr>
+          <tr><td>&& ||</td><td>AND, OR</td></tr>
+        </table>
+      </div>
+
+      <h2>Loops: do it again</h2>
+      <pre class="snippet"><span class="k">const</span> fruits = [<span class="s">"apple"</span>, <span class="s">"banana"</span>, <span class="s">"cherry"</span>];
+
+<span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i < fruits.<span class="a">length</span>; i++) {
+  <span class="f">console.log</span>(fruits[i]);
+}
+
+<span class="c">// Cleaner: for...of</span>
+<span class="k">for</span> (<span class="k">const</span> fruit <span class="k">of</span> fruits) {
+  <span class="f">console.log</span>(fruit);
+}</pre>
+
+      <h2>Try it: grade calculator</h2>
+      <div class="editor has-console" data-starter="<style>&#10;  body { font-family: sans-serif; padding: 20px; }&#10;  #result { font-size: 24px; font-weight: bold; margin-top: 12px; }&#10;  input { padding: 8px; font-size: 16px; width: 80px; border: 1px solid #ccc; border-radius: 6px; }&#10;  button { padding: 8px 16px; font-size: 15px; border-radius: 6px; border: none; background: #264de4; color: white; cursor: pointer; }&#10;</style>&#10;&#10;<h2>Grade Calculator</h2>&#10;<input id=&quot;scoreInput&quot; type=&quot;number&quot; placeholder=&quot;0-100&quot;>&#10;<button id=&quot;gradeBtn&quot;>Get Grade</button>&#10;<div id=&quot;result&quot;></div>&#10;&#10;<h2>Loop Demo</h2>&#10;<ul id=&quot;fruitList&quot;></ul>&#10;&#10;<script>&#10;  // Grade calculator&#10;  document.querySelector(&quot;#gradeBtn&quot;).addEventListener(&quot;click&quot;, function() {&#10;    const score = Number(document.querySelector(&quot;#scoreInput&quot;).value);&#10;    const result = document.querySelector(&quot;#result&quot;);&#10;    let grade;&#10;&#10;    if (score >= 90) {&#10;      grade = &quot;A&quot;;&#10;      result.style.color = &quot;green&quot;;&#10;    } else if (score >= 80) {&#10;      grade = &quot;B&quot;;&#10;      result.style.color = &quot;#264de4&quot;;&#10;    } else if (score >= 70) {&#10;      grade = &quot;C&quot;;&#10;      result.style.color = &quot;orange&quot;;&#10;    } else {&#10;      grade = &quot;F&quot;;&#10;      result.style.color = &quot;red&quot;;&#10;    }&#10;    result.textContent = &quot;Grade: &quot; + grade;&#10;    console.log(&quot;Score:&quot;, score, &quot;Grade:&quot;, grade);&#10;  });&#10;&#10;  // Loop demo&#10;  const fruits = [&quot;Apple&quot;, &quot;Banana&quot;, &quot;Cherry&quot;, &quot;Dragonfruit&quot;];&#10;  const list = document.querySelector(&quot;#fruitList&quot;);&#10;&#10;  for (const fruit of fruits) {&#10;    const li = document.createElement(&quot;li&quot;);&#10;    li.textContent = fruit;&#10;    list.appendChild(li);&#10;  }&#10;  console.log(&quot;Added&quot;, fruits.length, &quot;fruits to the list.&quot;);&#10;<\/script>">
+        <div class="editor-head"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="label" style="font-family: 'SF Mono',monospace; font-size: 11px; color: var(--muted);">index.html</div></div>
+        <div class="editor-body"><textarea spellcheck="false"></textarea><iframe sandbox="allow-scripts allow-same-origin" style="display:none;"></iframe></div>
+        <div class="console-panel"></div>
+        <div class="editor-foot"><button class="btn" data-action="run">Run</button><button class="btn sec" data-action="reset">Reset</button></div>
+      </div>
+
+      <div class="fill-blank" id="fill-js">
+        <div class="q-label">Fill in the blank</div>
+        <p style="color: var(--ink-soft); font-size: 14.5px; margin: 0 0 6px;">Complete the loop to log each item in the array:</p>
+        <pre>const colors = ["red", "green", "blue"];
+
+<input class="blank" data-answer="for" placeholder="???"> (const color of colors) {
+  console.<input class="blank" data-answer="log" placeholder="???">(color);
+}</pre>
+        <div class="check-row">
+          <button class="btn" data-action="fill-check">Check</button>
+          <span class="result"></span>
+        </div>
+      </div>
+
+      <div class="mark-done-row">
+        <button class="check-btn" data-complete="js-logic">Mark lesson complete</button>
+        <a class="next" href="#final">Next: Final Project -&gt;</a>
+      </div>
+    </section>
+
+    <!-- ========== LESSON 12: FINAL PROJECT ========== -->
+    <section class="lesson" id="final">
+      <div class="eyebrow js">Lesson 12</div>
+      <h1>Put it all together.</h1>
+      <p>Build an interactive page that uses all three languages. The checker will look for:</p>
+      <ul>
+        <li>A <code class="i">&lt;style&gt;</code> tag with at least one CSS rule.</li>
+        <li>An <code class="i">&lt;h1&gt;</code> heading.</li>
+        <li>A <code class="i">&lt;button&gt;</code>.</li>
+        <li>A <code class="i">&lt;script&gt;</code> tag with an <code class="i">addEventListener</code>.</li>
+        <li>A CSS <code class="i">transition</code> or <code class="i">:hover</code> effect.</li>
+      </ul>
+      <p>Make anything: a to-do list, a quiz, a color picker, a game. Have fun.</p>
+
+      <div class="challenge" data-challenge="final">
+        <div class="challenge-head final-ch">
+          <div class="pill">Final project</div>
+          <h4>Build something with HTML + CSS + JS</h4>
+          <p>Hit all five requirements above. Or just build something you are proud of.</p>
+        </div>
+        <div class="editor-body"><textarea spellcheck="false"></textarea><iframe sandbox="allow-scripts allow-same-origin"></iframe></div>
+        <div class="challenge-foot">
+          <button class="hint-toggle" data-action="hint">Show hint</button>
+          <button class="btn" data-action="check">Check my work</button>
+        </div>
+        <div class="challenge-result"></div>
+      </div>
+
+      <div class="mark-done-row">
+        <button class="check-btn" data-complete="final">Mark lesson complete</button>
+      </div>
+
+      <div class="finish" id="finishCard">
+        <h2>You built the web.</h2>
+        <p>You now know HTML, CSS, and JavaScript well enough to build real, interactive pages from scratch. Keep building. Keep breaking things. Keep learning.</p>
+      </div>
+
+      <h2>Full cheatsheet</h2>
+      <div class="cheatsheet">
+        <table>
+          <tr><th colspan="2" style="color: var(--accent-html);">HTML</th></tr>
+          <tr><td>&lt;h1&gt; - &lt;h6&gt;</td><td>Headings</td></tr>
+          <tr><td>&lt;p&gt;</td><td>Paragraph</td></tr>
+          <tr><td>&lt;a href=""&gt;</td><td>Link</td></tr>
+          <tr><td>&lt;img src="" alt=""&gt;</td><td>Image</td></tr>
+          <tr><td>&lt;ul&gt;/&lt;ol&gt;/&lt;li&gt;</td><td>Lists</td></tr>
+          <tr><td>&lt;div&gt;/&lt;span&gt;</td><td>Generic containers</td></tr>
+          <tr><td>&lt;form&gt;/&lt;input&gt;/&lt;button&gt;</td><td>Form elements</td></tr>
+          <tr><td>&lt;header&gt;/&lt;main&gt;/&lt;footer&gt;</td><td>Semantic sections</td></tr>
+          <tr><th colspan="2" style="color: var(--accent-css);">CSS</th></tr>
+          <tr><td>color / background</td><td>Colors</td></tr>
+          <tr><td>font-size / font-family</td><td>Typography</td></tr>
+          <tr><td>padding / margin / border</td><td>Box model</td></tr>
+          <tr><td>display: flex / gap</td><td>Layout</td></tr>
+          <tr><td>:hover / transition</td><td>Interactivity</td></tr>
+          <tr><td>.class / #id</td><td>Selectors</td></tr>
+          <tr><th colspan="2" style="color: #b8960a;">JavaScript</th></tr>
+          <tr><td>let / const</td><td>Variables</td></tr>
+          <tr><td>function / =></td><td>Functions</td></tr>
+          <tr><td>querySelector()</td><td>Find elements</td></tr>
+          <tr><td>.textContent / .style</td><td>Change elements</td></tr>
+          <tr><td>addEventListener()</td><td>Respond to events</td></tr>
+          <tr><td>if / else / for</td><td>Logic and loops</td></tr>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function() {
+
+  // ============ EDITORS ============
+  document.querySelectorAll('.editor').forEach(setupEditor);
+
+  function setupEditor(editor) {
+    const ta = editor.querySelector('textarea');
+    const iframe = editor.querySelector('iframe');
+    const starter = (editor.dataset.starter || '').replace(/&#10;/g, '\n');
+    const hasConsole = editor.classList.contains('has-console');
+    const consoleEl = editor.querySelector('.console-panel');
+    const runBtn = editor.querySelector('[data-action="run"]');
+
+    ta.value = starter;
+
+    if (hasConsole) {
+      if (runBtn) runBtn.addEventListener('click', () => runWithConsole());
+      runWithConsole();
+    } else {
+      ta.addEventListener('input', () => { iframe.srcdoc = ta.value; });
+      iframe.srcdoc = ta.value;
+    }
+
+    function runWithConsole() {
+      if (consoleEl) consoleEl.innerHTML = '';
+      const code = ta.value;
+      const wrapped = code.replace(/<\/script>/gi, '<\\/script>');
+      const consoleShim = `<script>
+        const __logs = [];
+        const __origLog = console.log;
+        console.log = function(...args) {
+          parent.postMessage({type:'console', level:'log', args: args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a))}, '*');
+        };
+        console.error = function(...args) {
+          parent.postMessage({type:'console', level:'err', args: args.map(a => String(a))}, '*');
+        };
+        window.onerror = function(msg) {
+          parent.postMessage({type:'console', level:'err', args: [msg]}, '*');
+        };
+      <\/script>`;
+      const inject = code.replace(/<script>/i, '<script>' + consoleShim.replace(/<\/?script>/gi, m => m.replace('script', 'SCRIPTTMP')) );
+      const finalCode = inject.replace(/SCRIPTTMP/g, 'script');
+
+      iframe.style.display = 'block';
+      iframe.srcdoc = finalCode;
+    }
+
+    window.addEventListener('message', function(e) {
+      if (e.data && e.data.type === 'console' && consoleEl && editor.contains(iframe) && e.source === iframe.contentWindow) {
+        const line = document.createElement('div');
+        line.className = e.data.level;
+        line.textContent = e.data.args.join(' ');
+        consoleEl.appendChild(line);
+        consoleEl.scrollTop = consoleEl.scrollHeight;
+      }
+    });
+
+    const resetBtn = editor.querySelector('[data-action="reset"]');
+    if (resetBtn) resetBtn.addEventListener('click', () => {
+      ta.value = starter;
+      if (hasConsole) runWithConsole(); else iframe.srcdoc = ta.value;
+    });
+
+    ta.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const s = ta.selectionStart, end = ta.selectionEnd;
+        ta.value = ta.value.substring(0, s) + '  ' + ta.value.substring(end);
+        ta.selectionStart = ta.selectionEnd = s + 2;
+      }
+    });
+  }
+
+  // ============ QUIZZES ============
+  document.querySelectorAll('.quiz').forEach(quiz => {
+    const opts = quiz.querySelectorAll('.option');
+    const fb = quiz.querySelector('.feedback');
+    opts.forEach(o => {
+      o.addEventListener('click', () => {
+        if (quiz.dataset.answered === 'true') return;
+        const correct = o.dataset.correct === 'true';
+        opts.forEach(x => x.classList.add('disabled'));
+        o.classList.add(correct ? 'correct' : 'incorrect');
+        if (!correct) quiz.querySelector('[data-correct="true"]').classList.add('correct');
+        fb.textContent = correct ? 'Correct.' : 'Not quite. The right answer is highlighted.';
+        fb.classList.add('show', correct ? 'good' : 'bad');
+        quiz.dataset.answered = 'true';
+      });
+    });
+  });
+
+  // ============ FILL-IN-THE-BLANK ============
+  document.querySelectorAll('.fill-blank').forEach(fb => {
+    const btn = fb.querySelector('[data-action="fill-check"]');
+    const result = fb.querySelector('.result');
+    btn.addEventListener('click', () => {
+      const blanks = fb.querySelectorAll('.blank');
+      let allCorrect = true;
+      blanks.forEach(b => {
+        const val = b.value.trim().toLowerCase();
+        const ans = b.dataset.answer.toLowerCase();
+        if (val === ans) {
+          b.classList.add('correct');
+          b.classList.remove('wrong');
+        } else {
+          b.classList.add('wrong');
+          b.classList.remove('correct');
+          allCorrect = false;
+        }
+      });
+      result.textContent = allCorrect ? 'All correct!' : 'Not quite. Try again.';
+      result.style.color = allCorrect ? 'var(--good)' : 'var(--bad)';
+    });
+  });
+
+  // ============ CHALLENGES ============
+  const challengeHints = {
+    'html-form': '<form>\n  <input type="email" placeholder="Email">\n  <input type="password" placeholder="Password">\n  <label><input type="checkbox"> Remember me</label>\n  <button>Sign up</button>\n</form>',
+    'css-flex': '<style>\n  body {\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    min-height: 100vh;\n    margin: 0;\n  }\n  .box {\n    background: #264de4;\n    color: white;\n    padding: 24px;\n    border-radius: 12px;\n  }\n</style>\n<div class="box">Centered!</div>',
+    'js-events': '<style>\n  body { font-family: sans-serif; padding: 20px; transition: background 0.3s, color 0.3s; }\n</style>\n<button id="toggle">Toggle Dark Mode</button>\n<p>Click the button to switch modes.</p>\n<script>\n  let dark = false;\n  document.querySelector("#toggle").addEventListener("click", function() {\n    dark = !dark;\n    document.body.style.background = dark ? "#1a1a2e" : "white";\n    document.body.style.color = dark ? "white" : "black";\n  });\n<\/script>',
+    'final': '<style>\n  body { font-family: sans-serif; padding: 20px; transition: background 0.3s; }\n  button { padding: 10px 20px; border: none; border-radius: 8px; background: #264de4; color: white; font-size: 16px; cursor: pointer; transition: transform 0.2s; }\n  button:hover { transform: scale(1.05); }\n  #output { font-size: 24px; margin-top: 16px; font-weight: bold; }\n</style>\n\n<h1>Random Color Picker</h1>\n<button id="colorBtn">New Color</button>\n<div id="output"></div>\n\n<script>\n  document.querySelector("#colorBtn").addEventListener("click", function() {\n    const hex = "#" + Math.floor(Math.random()*16777215).toString(16).padStart(6, "0");\n    document.body.style.background = hex;\n    document.querySelector("#output").textContent = hex;\n  });\n<\/script>'
+  };
+
+  const challengeChecks = {
+    'html-form': (doc) => {
+      const issues = [];
+      const form = doc.querySelector('form');
+      if (!form) { issues.push('Wrap everything in a <form> tag'); return issues; }
+      if (!form.querySelector('input[type="email"]')) issues.push('Add <input type="email">');
+      if (!form.querySelector('input[type="password"]')) issues.push('Add <input type="password">');
+      if (!form.querySelector('input[type="checkbox"]')) issues.push('Add <input type="checkbox">');
+      if (!form.querySelector('button')) issues.push('Add a <button>');
+      return issues;
+    },
+    'css-flex': (doc, raw) => {
+      const issues = [];
+      if (!/display\s*:\s*flex/i.test(raw)) issues.push('Use display: flex on the body or a container');
+      if (!/justify-content\s*:\s*center/i.test(raw)) issues.push('Use justify-content: center');
+      if (!/align-items\s*:\s*center/i.test(raw)) issues.push('Use align-items: center');
+      if (!doc.querySelector('.box') && !doc.querySelector('div')) issues.push('Add a <div> (with class="box") to center');
+      return issues;
+    },
+    'js-events': (doc, raw) => {
+      const issues = [];
+      if (!doc.querySelector('button')) issues.push('Add a <button>');
+      if (!/addEventListener/i.test(raw)) issues.push('Use addEventListener to handle clicks');
+      if (!/background|backgroundColor/i.test(raw)) issues.push('Change the background color in your click handler');
+      return issues;
+    },
+    'final': (doc, raw) => {
+      const issues = [];
+      if (!/<style[\s>]/i.test(raw)) issues.push('Add a <style> tag with CSS');
+      if (!doc.querySelector('h1')) issues.push('Add an <h1> heading');
+      if (!doc.querySelector('button')) issues.push('Add a <button>');
+      if (!/addEventListener/i.test(raw)) issues.push('Use addEventListener in your <script>');
+      if (!/transition|:hover/i.test(raw)) issues.push('Add a CSS transition or :hover effect');
+      return issues;
+    }
+  };
+
+  document.querySelectorAll('.challenge').forEach(ch => {
+    const id = ch.dataset.challenge;
+    const ta = ch.querySelector('textarea');
+    const iframe = ch.querySelector('iframe');
+    const result = ch.querySelector('.challenge-result');
+    const checkBtn = ch.querySelector('[data-action="check"]');
+    const hintBtn = ch.querySelector('[data-action="hint"]');
+
+    ta.value = '';
+    ta.placeholder = 'Write your code here...';
+    iframe.srcdoc = '';
+
+    ta.addEventListener('input', () => { iframe.srcdoc = ta.value; });
+    ta.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const s = ta.selectionStart, end = ta.selectionEnd;
+        ta.value = ta.value.substring(0, s) + '  ' + ta.value.substring(end);
+        ta.selectionStart = ta.selectionEnd = s + 2;
+      }
+    });
+
+    let hintShown = false;
+    hintBtn.addEventListener('click', () => {
+      if (!hintShown) {
+        result.classList.remove('pass', 'fail');
+        result.classList.add('show');
+        result.innerHTML = '<strong>Hint:</strong> Check the lesson above for examples. Click again to load a working template.';
+        hintShown = true;
+        hintBtn.textContent = 'Load starter';
+      } else {
+        ta.value = challengeHints[id] || '';
+        iframe.srcdoc = ta.value;
+        hintBtn.textContent = 'Show hint';
+        hintShown = false;
+        result.classList.remove('show');
+      }
+    });
+
+    checkBtn.addEventListener('click', () => {
+      const doc = new DOMParser().parseFromString(ta.value, 'text/html');
+      const issues = challengeChecks[id](doc, ta.value);
+      result.classList.add('show');
+      if (issues.length === 0) {
+        result.classList.remove('fail');
+        result.classList.add('pass');
+        result.innerHTML = 'All checks passed. Nice work.';
+      } else {
+        result.classList.remove('pass');
+        result.classList.add('fail');
+        result.innerHTML = '<strong>Almost there.</strong><ul style="margin:4px 0 0 16px;padding:0;">' +
+          issues.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>';
+      }
+    });
+  });
+
+  function esc(s) { return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  // ============ PROGRESS ============
+  const ALL = ['welcome','html-basics','html-forms','css-intro','css-box','css-layout','css-effects','js-intro','js-dom','js-events','js-logic','final'];
+  const KEY = 'web-tutorial-progress-v1';
+  let done = load();
+
+  function load() { try { return new Set(JSON.parse(localStorage.getItem(KEY))); } catch { return new Set(); } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch {} }
+
+  function markDone(id) {
+    if (!id || done.has(id)) return;
+    done.add(id);
+    save();
+    refresh();
+  }
+
+  function refresh() {
+    document.querySelectorAll('aside.sidebar nav a').forEach(a => {
+      const id = a.getAttribute('href').slice(1);
+      a.classList.toggle('done', done.has(id));
+    });
+    document.querySelectorAll('[data-complete]').forEach(btn => {
+      const id = btn.dataset.complete;
+      btn.classList.toggle('done', done.has(id));
+      btn.textContent = done.has(id) ? 'Completed' : 'Mark lesson complete';
+    });
+    const pct = (done.size / ALL.length) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = done.size + ' of ' + ALL.length + ' lessons complete';
+    if (done.size === ALL.length) document.getElementById('finishCard').classList.add('show');
+  }
+
+  document.querySelectorAll('[data-complete]').forEach(btn => {
+    btn.addEventListener('click', () => markDone(btn.dataset.complete));
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    if (confirm('Reset all progress?')) { done = new Set(); save(); refresh(); }
+  });
+
+  // Active nav
+  const navLinks = document.querySelectorAll('aside.sidebar nav a');
+  const sections = ALL.map(id => document.getElementById(id));
+  function onScroll() {
+    let activeId = ALL[0];
+    const y = window.scrollY + 100;
+    for (const s of sections) { if (s && s.offsetTop <= y) activeId = s.id; }
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + activeId));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  refresh();
+
+})();
+</script>
+</body>
+</html>
